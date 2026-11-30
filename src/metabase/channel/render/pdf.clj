@@ -52,7 +52,6 @@
    [metabase.dashboards.models.dashboard-card :as dashboard-card]
    [metabase.notification.payload.core :as notification.payload]
    [metabase.parameters.shared :as shared.params]
-   [metabase.premium-features.core :as premium-features]
    [metabase.request.core :as request]
    [metabase.system.core :as system]
    [metabase.util.cond :as util.cond]
@@ -1321,7 +1320,8 @@
   "Whether the 'Made with Metabase' badge should be drawn. Branding in exports is included only for
   instances that lack the `:whitelabel` feature -- i.e. OSS instances. Pro/EE instances get no badge."
   []
-  (not (premium-features/enable-whitelabeling?)))
+  ;; White-label build: never draw the "Made with Metabase" badge.
+  false)
 
 (defn- draw-brand-badge!
   "Draw the 'Made with [logo] Metabase' badge, right-aligned to `right`, with the logo's top at

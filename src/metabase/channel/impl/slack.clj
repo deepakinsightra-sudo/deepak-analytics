@@ -10,7 +10,6 @@
    [metabase.channel.slack :as slack]
    [metabase.channel.urls :as urls]
    [metabase.parameters.shared :as shared.params]
-   [metabase.premium-features.core :as premium-features]
    [metabase.system.core :as system]
    [metabase.util.i18n :refer [tru]]
    [metabase.util.log :as log]
@@ -228,7 +227,8 @@
 (defn- include-branding?
   "Branding in exports is included only for instances that do not have a whitelabel feature flag."
   []
-  (not (premium-features/enable-whitelabeling?)))
+  ;; White-label build: never draw the "Made with Metabase" badge.
+  false)
 
 (defn- slack-dashboard-header
   "Returns a block element that includes a dashboard's name, creator, and filters, for inclusion in a

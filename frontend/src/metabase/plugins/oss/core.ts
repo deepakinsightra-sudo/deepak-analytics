@@ -98,9 +98,10 @@ const getDefaultSelectors = () => ({
   canWhitelabel: (_state: State) => false,
   getLoadingMessageFactory: (_state: State) => getLoadingMessage,
   getIsWhiteLabeling: (_state: State) => false,
-  // eslint-disable-next-line metabase/no-literal-metabase-strings -- This is the actual Metabase name, so we don't want to translate it.
-  getApplicationName: (_state: State) => "Metabase",
-  getShowMetabaseLinks: (_state: State) => true,
+  // White-label branding: replaces the word "Metabase" across the UI.
+  getApplicationName: (_state: State) => "Deepak Jagalur",
+  // Hide links to metabase.com (docs, upsells, "learn more") in the UI.
+  getShowMetabaseLinks: (_state: State) => false,
   getLoginPageIllustration: (_state: State): IllustrationValue => {
     return defaultLoginPageIllustration;
   },
