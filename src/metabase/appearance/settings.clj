@@ -21,13 +21,13 @@
   :type       :string
   :audit      :getter
   :feature    :whitelabel
-  :default    "Metabase")
+  :default    "Deepak Jagalur")
 
 (defsetting site-name
   (deferred-tru "The name used for this instance of {0}."
                 (setting/application-name-for-setting-descriptions application-name))
   :encryption :no
-  :default    "Metabase"
+  :default    "Deepak Jagalur"
   :audit      :getter
   :visibility :settings-manager
   :export?    true)
